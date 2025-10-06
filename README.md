@@ -1,0 +1,1 @@
+Codes and simulation data from the paper "The promise of composite likelihood for species-level phylogenomic inference", L. Kubatko, S. Kong, E. Webb, and Z. Chen, Evolutionary Journal of the Linnean Society, 2025.
