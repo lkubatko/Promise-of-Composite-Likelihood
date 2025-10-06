@@ -1,0 +1,23 @@
+#NEXUS
+
+begin taxa;
+	dimensions ntax=5;
+	taxlabels A B C D E;
+end;
+
+begin trees;
+	tree 1 = [&R] (A:3.0,((B:1.0,C:1.0):1.0,(D:1.0,E:1.0):1.0):1.0);
+end;
+
+begin dnasim;
+	simdata multilocus=y nloci=100000 nsitesperlocus=1 indPerSpecies=2;
+	truetree source=memory treenum=1 units=2Ngen
+	         scalebrlen=1
+	         mscoal=y Ne=100000 mu=1e-8 seed=0
+	         showtruetree=brlens showgenetrees=n storetruetrees=n;
+	lset nst=1 basefreq=(0.25 0.25 0.25 0.25);
+	beginsim nreps=1 seed=0;
+		export file=simdat.phy format=phylip charsperline=all;
+	endsim;
+end;
+
